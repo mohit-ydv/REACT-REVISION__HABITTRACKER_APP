@@ -1,19 +1,9 @@
 import Button from "./Button";
 import { startOfWeek, endOfWeek, eachDayOfInterval, format, isFuture, isSameDay, subDays } from 'date-fns'
+import { type Habit, useHabits } from "../context/HabitProvider";
 
-export type Habit = {
-    id: string,
-    name: string,
-    completions: Date[]
-}
-
-type HabitListProps = {
-    habits: Habit[],
-    deleteHabit: (id: string) => void,
-    toggleHabit: (id: string, date: Date) => void
-}
-
-export function HabitList({ habits, deleteHabit, toggleHabit }: HabitListProps) {
+export function HabitList() {
+    const { habits } = useHabits();
     if (habits.length === 0) {
         return <p className="text-center text-zinc-400 py-12">No habits yet. Add one habit above to get started.</p>
     }
@@ -21,19 +11,19 @@ export function HabitList({ habits, deleteHabit, toggleHabit }: HabitListProps) 
         <div className="flex flex-col gap-3">
             {
                 habits.map((habit) => {
-                    return <HabitItem key={habit.id} deleteHabit={deleteHabit} toggleHabit={toggleHabit} habit={habit} />
+                    return <HabitItem key={habit.id} habit={habit} />
                 })
             }
         </div>
     )
 }
 type HabitItemProps = {
-    habit: Habit,
-    deleteHabit: (id: string) => void,
-    toggleHabit: (id: string, date: Date) => void
+    habit: Habit
 }
 
-function HabitItem({ habit, deleteHabit, toggleHabit }: HabitItemProps) {
+function HabitItem({ habit }: HabitItemProps) {
+    const { deleteHabit, toggleHabit } = useHabits();
+
     const visibleDates = eachDayOfInterval({
         start: startOfWeek(new Date(), { weekStartsOn: 1 }),
         end: endOfWeek(new Date(), { weekStartsOn: 1 })
