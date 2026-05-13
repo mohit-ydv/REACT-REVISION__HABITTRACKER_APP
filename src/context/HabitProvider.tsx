@@ -1,24 +1,10 @@
-import { createContext, useState, useContext } from "react";
+import {  useState } from "react";
 import { isSameDay } from 'date-fns'
-
-export type Habit = {
-    id: string,
-    name: string,
-    completions: Date[]
-}
-
-type Context = {
-    habits: Habit[],
-    addHabit: (name: string) => void,
-    deleteHabit: (id: string) => void,
-    toggleHabit: (id: string, date: Date) => void
-}
+import {type Habit, HabitContext} from './useHabits'
 
 type HabitProviderProps = {
     children: React.ReactNode
 }
-
-export const HabitContext = createContext<null | Context>(null);
 
 export function HabitProvider({ children }: HabitProviderProps) {
     // all context related code will go here
@@ -45,8 +31,3 @@ export function HabitProvider({ children }: HabitProviderProps) {
     return <HabitContext value={{ habits, addHabit, deleteHabit, toggleHabit }}>{children}</HabitContext>
 }
 
-export function useHabits() {
-    const habitContext = useContext(HabitContext);
-    if (habitContext === null) throw new Error('Null context')
-    return habitContext;
-}
